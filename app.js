@@ -784,6 +784,9 @@ function openStory(id) {
     if (playing) speak();
   };
   window.speechSynthesis?.cancel();
+  // iPhones only let speech start from a tap, and the story starts 1.5 s later.
+  // Say a silent word now, while this tap is still in progress, so the voice is allowed.
+  if (tts) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch {} }
   setTimeout(speak, 1500);
 }
 
